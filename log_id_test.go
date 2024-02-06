@@ -2,6 +2,7 @@ package zlog
 
 import (
 	"context"
+	"fmt"
 	"testing"
 )
 
@@ -12,8 +13,16 @@ func TestLogID(t *testing.T) {
 }
 
 func TestConext(t *testing.T) {
-	ctx:= context.TODO()
+	ctx := context.TODO()
 	ctx = CtxWithLogID(ctx)
-	
+
 	t.Log(ctx.Value(LOG_ID).(string))
+
+}
+
+func TestHash(t *testing.T) {
+	str := "Hello, World!"
+    num:=  fnv32(str)
+	fmt.Printf("The hash number is: %d\n", num)
+	
 }
