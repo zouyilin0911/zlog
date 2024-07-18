@@ -6,6 +6,7 @@ import (
 )
 
 func TestLog(t *testing.T) {
+	// SetLogger(NewLogger(WithWriter(os.Stdout)))
 	ctx := context.TODO()
 	ctx = CtxWithLogID(ctx)
 	t.Log(CtxGetLogID(ctx))
